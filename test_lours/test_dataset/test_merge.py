@@ -25,8 +25,8 @@ def test_merge():
         dataset1.merge(dataset2, allow_overlapping_image_ids=False)
 
     dataset = dataset1.merge(dataset2, ignore_index=True)
-    assert (len(dataset)) == len(dataset1) + len(dataset2)
-    assert (dataset.len_annot()) == dataset1.len_annot() + dataset2.len_annot()
+    assert len(dataset) == len(dataset1) + len(dataset2)
+    assert dataset.len_annot() == dataset1.len_annot() + dataset2.len_annot()
 
     dataset_left = dataset1.merge(dataset2, ignore_index=True)
     dataset_right = dataset2.merge(dataset1, ignore_index=True)

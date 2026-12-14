@@ -111,12 +111,10 @@ class DatasetAnnotLocator(Generic[D]):
                 already_empty_images
             ].tolist()
             remaining_images = new_annotations["image_id"].unique().tolist()
-            new_images = self.dataset.images.loc[
-                [
-                    *already_empty_images_ids,
-                    *remaining_images,
-                ]
-            ]
+            new_images = self.dataset.images.loc[[
+                *already_empty_images_ids,
+                *remaining_images,
+            ]]
         else:
             new_images = self.dataset.images
         return self.dataset.from_template(

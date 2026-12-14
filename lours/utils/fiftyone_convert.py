@@ -126,12 +126,10 @@ def annotations_to_fiftyone(
             to_keypoint,  # pyright: ignore
             axis=1,
         )
-        detections = pd.DataFrame(
-            {
-                "is_keypoint": is_keypoint,
-                "fo_detection": pd.concat([detections, keypoints]),
-            }
-        )
+        detections = pd.DataFrame({
+            "is_keypoint": is_keypoint,
+            "fo_detection": pd.concat([detections, keypoints]),
+        })
     else:
         detections = (
             annotations_frame.apply(to_detection, axis=1)  # pyright: ignore
@@ -316,12 +314,10 @@ def create_fo_dataset(
         sample_ids[image_id] = sample.id  # type: ignore
 
     for annotation_name, fo_detections_frame in fo_detections.items():
-        for (image_id, is_keypoint), detections_subset in fo_detections_frame.groupby(
-            [
-                "image_id",
-                "is_keypoint",
-            ]
-        )["fo_detection"]:
+        for (image_id, is_keypoint), detections_subset in fo_detections_frame.groupby([
+            "image_id",
+            "is_keypoint",
+        ])["fo_detection"]:
             if is_keypoint:
                 image_detections = fo.Keypoints(keypoints=detections_subset.to_list())
             else:

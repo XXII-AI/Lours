@@ -49,12 +49,10 @@ html_theme_options = {
     "logo": {
         "text": "Lours documentation",
     },
-    "external_links": [
-        {
-            "url": "https://www.xxiiai.com/",
-            "name": "XXII",
-        }
-    ],
+    "external_links": [{
+        "url": "https://www.xxiiai.com/",
+        "name": "XXII",
+    }],
     "icon_links": [
         {
             "name": "GitHub",

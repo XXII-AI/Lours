@@ -70,14 +70,12 @@ def test_add_appender():
     appender = coco2.annotation_append("XXYY")
     appender.append(
         np.array([285, 285, 139, 139]),
-        np.array(
-            [
-                [0, 10, 20, 30],
-                [10, 12, 30, 32],
-                [0, 10, 20, 30],
-                [10, 12, 30, 32],
-            ]
-        ),
+        np.array([
+            [0, 10, 20, 30],
+            [10, 12, 30, 32],
+            [0, 10, 20, 30],
+            [10, 12, 30, 32],
+        ]),
         np.array([18, 18, 18, 18]),
     )
     appender.finish()
