@@ -142,12 +142,10 @@ def display_booleanized_dataframe(
     if booleanized_columns:
         bool_stack = Stack([dataframe_outputs["raw"], dataframe_outputs["nested"]])
         jslink((column_format_select, "index"), (bool_stack, "selected_index"))
-        unbool_stack = Stack(
-            [
-                dataframe_outputs["debool_raw"],
-                dataframe_outputs["debool_nested"],
-            ]
-        )
+        unbool_stack = Stack([
+            dataframe_outputs["debool_raw"],
+            dataframe_outputs["debool_nested"],
+        ])
         jslink(
             (column_format_select, "index"),
             (unbool_stack, "selected_index"),
@@ -164,22 +162,18 @@ def display_booleanized_dataframe(
             style={"button_width": "auto"},
             value="no " if DISPLAY_UNBOOLEANIZED else "yes ",
         )
-        selector = HBox(
-            [
-                VBox([Label("Booleanize"), Label("Column format")]),
-                VBox([bool_toggle, column_format_select]),
-            ]
-        )
+        selector = HBox([
+            VBox([Label("Booleanize"), Label("Column format")]),
+            VBox([bool_toggle, column_format_select]),
+        ])
         stack = Stack([bool_stack, unbool_stack])
         jslink((bool_toggle, "index"), (stack, "selected_index"))
     else:
         # No booleanized columns, no point in displaying the booleanized checkbox
-        selector = HBox(
-            [
-                Label("Column format"),
-                column_format_select,
-            ]
-        )
+        selector = HBox([
+            Label("Column format"),
+            column_format_select,
+        ])
         stack = Stack([dataframe_outputs["raw"], dataframe_outputs["nested"]])
         jslink((column_format_select, "index"), (stack, "selected_index"))
 

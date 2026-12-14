@@ -235,25 +235,21 @@ def test_assert_ids_well_formed():
         assert_ids_well_formed(dataset)
 
     dataset = get_valid_dataset()
-    dataset.images.index = pd.Index(
-        [
-            dataset.images.index[1],
-            dataset.images.index[1],
-            *dataset.images.index[2:],
-        ]
-    )
+    dataset.images.index = pd.Index([
+        dataset.images.index[1],
+        dataset.images.index[1],
+        *dataset.images.index[2:],
+    ])
 
     with pytest.raises(AssertionError):
         assert_ids_well_formed(dataset)
 
     dataset = get_valid_dataset()
-    dataset.annotations.index = pd.Index(
-        [
-            dataset.annotations.index[1],
-            dataset.annotations.index[1],
-            *dataset.annotations.index[2:],
-        ]
-    )
+    dataset.annotations.index = pd.Index([
+        dataset.annotations.index[1],
+        dataset.annotations.index[1],
+        *dataset.annotations.index[2:],
+    ])
 
     with pytest.raises(AssertionError):
         assert_ids_well_formed(dataset)
