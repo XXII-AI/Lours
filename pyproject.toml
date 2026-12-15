@@ -44,7 +44,7 @@ fiftyone = [
     "boto3==1.26.83",
 ]
 plot-utils = ["matplotlib>=3"]
-regression = ["pytest-regressions>=2.5.0,<3"]
+regression = ["pytest-regressions>=3,<4"]
 
 [project.scripts]
 caipy_to_fiftyone = "lours.cli.caipy_to_fiftyone:run"
