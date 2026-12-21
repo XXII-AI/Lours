@@ -119,14 +119,12 @@ def from_pascalVOC_generic(
             if "point" in object:
                 point = object.pop("point")
                 x, y = point["x"], point["y"]
-                object_parts.append(
-                    {
-                        "bndbox": {"xmax": x, "xmin": x, "ymax": y, "ymin": y},
-                        "image_id": image_id,
-                        "body_id": current_object_id,
-                        "name": "person of interest",
-                    }
-                )
+                object_parts.append({
+                    "bndbox": {"xmax": x, "xmin": x, "ymax": y, "ymin": y},
+                    "image_id": image_id,
+                    "body_id": current_object_id,
+                    "name": "person of interest",
+                })
             current_object_id += 1
         for part in object_parts:
             part["id"] = current_object_id
@@ -156,12 +154,10 @@ def from_pascalVOC_generic(
     )
     annotations_df[to_boolean] = (
         annotations_df[to_boolean]
-        .replace(
-            {
-                "0": False,
-                "1": True,
-            }
-        )
+        .replace({
+            "0": False,
+            "1": True,
+        })
         .astype(pd.BooleanDtype)
     )
 

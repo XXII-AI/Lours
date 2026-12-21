@@ -181,26 +181,22 @@ def test_diff_full():
         dataset_left.loc[
             [image_to_remove_from_right, image_to_modify_left, image_to_modify_right]
         ]
-        + dataset_left.loc_annot[
-            [
-                annotation_to_remove_from_right,
-                annotation_to_modify_left,
-                annotation_to_modify_right,
-            ]
-        ].remove_empty_images(),
+        + dataset_left.loc_annot[[
+            annotation_to_remove_from_right,
+            annotation_to_modify_left,
+            annotation_to_modify_right,
+        ]].remove_empty_images(),
     )
     assert_dataset_equal(
         right_diff,
         dataset_right.loc[
             [image_to_remove_from_left, image_to_modify_left, image_to_modify_right]
         ]
-        + dataset_right.loc_annot[
-            [
-                annotation_to_remove_from_left,
-                annotation_to_modify_left,
-                annotation_to_modify_right,
-            ]
-        ].remove_empty_images(),
+        + dataset_right.loc_annot[[
+            annotation_to_remove_from_left,
+            annotation_to_modify_left,
+            annotation_to_modify_right,
+        ]].remove_empty_images(),
     )
 
     assert_dataset_equal(dataset_left, common + left_diff)
