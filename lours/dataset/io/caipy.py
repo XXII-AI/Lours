@@ -419,15 +419,13 @@ def split_to_caipy(
             )
         )
         annotations_remapping_dict = get_remapping_dict_from_names(
-            frozenset(
-                [
-                    *dataset.get_annotations_attributes(),
-                    "id",
-                    "bbox",
-                    "category_id",
-                    "category_str",
-                ]
-            )
+            frozenset([
+                *dataset.get_annotations_attributes(),
+                "id",
+                "bbox",
+                "category_id",
+                "category_str",
+            ])
         )
     else:
         image_schema = schema["properties"]["image"]
