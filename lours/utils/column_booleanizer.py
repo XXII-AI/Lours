@@ -76,22 +76,18 @@ def booleanize(
         new_columns = []
         for v in enum:
             booleanized_column_name = f"{column_name}{separator}{v}"
-            input_df = input_df.assign(
-                **{
-                    booleanized_column_name: (
-                        input_df[column_name].apply(partial(is_true, value=v))
-                    )
-                }
-            )
+            input_df = input_df.assign(**{
+                booleanized_column_name: (
+                    input_df[column_name].apply(partial(is_true, value=v))
+                )
+            })
             new_columns.append(booleanized_column_name)
 
-        input_df = input_df[
-            [
-                *before_columns,
-                *new_columns,
-                *after_columns,
-            ]
-        ]
+        input_df = input_df[[
+            *before_columns,
+            *new_columns,
+            *after_columns,
+        ]]
     return input_df
 
 
@@ -138,25 +134,21 @@ def broadcast_booleanization(
         bool_columns2 = get_bool_columns(df2, column, separator)
         for bool_column in set().union(bool_columns1, bool_columns2):
             if bool_column not in df1.columns:
-                df1 = df1.assign(
-                    **{
-                        bool_column: (
-                            False
-                            if ignore_index
-                            else df2[bool_column].reindex(df1.index, fill_value=False)
-                        )
-                    }
-                )
+                df1 = df1.assign(**{
+                    bool_column: (
+                        False
+                        if ignore_index
+                        else df2[bool_column].reindex(df1.index, fill_value=False)
+                    )
+                })
             if bool_column not in df2.columns:
-                df2 = df2.assign(
-                    **{
-                        bool_column: (
-                            False
-                            if ignore_index
-                            else df1[bool_column].reindex(df2.index, fill_value=False)
-                        )
-                    }
-                )
+                df2 = df2.assign(**{
+                    bool_column: (
+                        False
+                        if ignore_index
+                        else df1[bool_column].reindex(df2.index, fill_value=False)
+                    )
+                })
     return df1, df2, booleanized_columns
 
 
@@ -246,11 +238,9 @@ def debooleanize(
         input_df = input_df.assign(**{column_prefix: single_column})
         # Now reorder columns so that the newly created column is where the
         # booleanized ones were
-        input_df = input_df[
-            [
-                *input_df.columns[:first_column_pos],
-                column_prefix,
-                *input_df.columns[first_column_pos:-1],
-            ]
-        ]
+        input_df = input_df[[
+            *input_df.columns[:first_column_pos],
+            column_prefix,
+            *input_df.columns[first_column_pos:-1],
+        ]]
     return input_df

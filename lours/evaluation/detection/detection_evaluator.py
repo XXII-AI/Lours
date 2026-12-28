@@ -643,12 +643,10 @@ class DetectionEvaluator(DetectionEvaluatorBase):
                     # dataframe easier to use: rename the index with the group names and
                     # make it dataframe columns.
                     # Also, the irrelevant id column at the same time
-                    precision_recall_curve = precision_recall_curve.rename_axis(
-                        [
-                            *group_names,
-                            "id",
-                        ]
-                    )
+                    precision_recall_curve = precision_recall_curve.rename_axis([
+                        *group_names,
+                        "id",
+                    ])
                     precision_recall_curve = precision_recall_curve.reset_index(
                         level=group_names
                     )
