@@ -123,58 +123,52 @@ def test_label_types():
     pandas_group = grouper.make_pandas_compatible(
         data=data, g=grouper.ContinuousGroup("fake_size", 10, label_type="mid")
     )[1]
-    target = np.array(
-        [
-            -3.542,
-            -2.74,
-            -1.9415,
-            -1.143,
-            -0.3448,
-            0.4537,
-            1.252,
-            2.0505,
-            2.849,
-            3.647,
-        ]
-    )
+    target = np.array([
+        -3.542,
+        -2.74,
+        -1.9415,
+        -1.143,
+        -0.3448,
+        0.4537,
+        1.252,
+        2.0505,
+        2.849,
+        3.647,
+    ])
     assert_almost_equal(pandas_group.cat.categories.to_numpy(), target)
 
     pandas_group = grouper.make_pandas_compatible(
         data=data, g=grouper.ContinuousGroup("fake_size", 10, label_type="mean")
     )[1]
 
-    target = np.array(
-        [
-            -3.3643091,
-            -2.5960633,
-            -1.8442534,
-            -1.0818792,
-            -0.3264371,
-            0.4304018,
-            1.1904581,
-            1.9497437,
-            2.7433336,
-            3.4620295,
-        ]
-    )
+    target = np.array([
+        -3.3643091,
+        -2.5960633,
+        -1.8442534,
+        -1.0818792,
+        -0.3264371,
+        0.4304018,
+        1.1904581,
+        1.9497437,
+        2.7433336,
+        3.4620295,
+    ])
     assert_almost_equal(pandas_group.cat.categories.to_numpy(), target)
 
     _group_name, pandas_group, _is_category = grouper.make_pandas_compatible(
         data=data, g=grouper.ContinuousGroup("fake_size", 10, label_type="median")
     )
 
-    target = np.array(
-        [
-            -3.28356,
-            -2.5578789,
-            -1.8114079,
-            -1.0532277,
-            -0.3176548,
-            0.4207354,
-            1.1638769,
-            1.907607,
-            2.6944044,
-            3.382559,
-        ]
-    )
+    target = np.array([
+        -3.28356,
+        -2.5578789,
+        -1.8114079,
+        -1.0532277,
+        -0.3176548,
+        0.4207354,
+        1.1638769,
+        1.907607,
+        2.6944044,
+        3.382559,
+    ])
     assert_almost_equal(pandas_group.cat.categories.to_numpy(), target)

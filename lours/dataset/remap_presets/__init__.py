@@ -32,7 +32,7 @@ for p in presets_folder.iterdir():
             .first()
             .to_dict()
         )
-        presets[(input_dataset, output_dataset)] = (preset_dict, preset_names)
+        presets[input_dataset, output_dataset] = (preset_dict, preset_names)
         is_invertible = preset_df["output_category_id"].is_unique
         if is_invertible and (output_dataset, input_dataset) not in presets:
             inverted_preset = preset_df.set_index("output_category_id")
@@ -42,7 +42,7 @@ for p in presets_folder.iterdir():
                 .first()
                 .to_dict()
             )
-            presets[(output_dataset, input_dataset)] = (
+            presets[output_dataset, input_dataset] = (
                 inverted_preset_dict,
                 inverted_preset_names,
             )

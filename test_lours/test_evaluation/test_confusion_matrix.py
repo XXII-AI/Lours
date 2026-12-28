@@ -46,13 +46,11 @@ def test_group_confusion_matrix():
         dataframe,
     )
 
-    expected_confusion_matrix = np.array(
-        [
-            [1 / 3, 1 / 3, 1 / 3],
-            [0, 5 / 6, 1 / 6],
-            [0, 1, 0],
-        ]
-    )
+    expected_confusion_matrix = np.array([
+        [1 / 3, 1 / 3, 1 / 3],
+        [0, 5 / 6, 1 / 6],
+        [0, 1, 0],
+    ])
 
     expected_labels = ["car", "person", "None"]
 

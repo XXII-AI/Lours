@@ -116,12 +116,10 @@ def merge_datasets(
     # be relative to that new path
     if dataset1.images_root != dataset2.images_root:
         if dataset1.images_root.is_absolute() or dataset2.images_root.is_absolute():
-            images_root = commonpath(
-                [
-                    dataset1.images_root.absolute(),
-                    dataset2.images_root.absolute(),
-                ]
-            )
+            images_root = commonpath([
+                dataset1.images_root.absolute(),
+                dataset2.images_root.absolute(),
+            ])
         else:
             images_root = commonpath([dataset1.images_root, dataset2.images_root])
         images_root = Path(images_root)
